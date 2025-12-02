@@ -1,0 +1,37 @@
+<div class="dashboard">
+  <h1>Tableau de bord</h1>
+  <p class="subtitle">Vue synthétique de l’activité de la plateforme.</p>
+
+  <div *ngIf="loading()" class="state">Chargement des statistiques...</div>
+  <div *ngIf="error()" class="state error">{{ error() }}</div>
+
+  <div *ngIf="!loading() && !error() && stats()" class="cards">
+    <div class="card">
+      <h2>Utilisateurs</h2>
+      <p class="value">{{ stats().totalUsers ?? '—' }}</p>
+      <p class="hint">Total des comptes créés</p>
+    </div>
+
+    <div class="card">
+      <h2>Projets actifs</h2>
+      <p class="value">{{ stats().activeProjects ?? '—' }}</p>
+      <p class="hint">Projets en cours de financement</p>
+    </div>
+
+    <div class="card">
+      <h2>Montant levé</h2>
+      <p class="value">
+        {{ stats().totalInvestedAmount ? (stats().totalInvestedAmount | number : '1.2-2') : '0' }} DH
+      </p>
+      <p class="hint">Investissements cumulés</p>
+    </div>
+
+    <div class="card">
+      <h2>Projets en attente</h2>
+      <p class="value">{{ stats().pendingProjects ?? '—' }}</p>
+      <p class="hint">En attente de validation</p>
+    </div>
+  </div>
+</div>
+
+

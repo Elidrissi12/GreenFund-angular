@@ -1,0 +1,29 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">GF</span>
+      <span class="logo-text">GreenFund Admin</span>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Tableau de bord
+      </a>
+      <a routerLink="/projects" routerLinkActive="active">Projets à valider</a>
+      <a routerLink="/users" routerLinkActive="active">Utilisateurs</a>
+      <a routerLink="/stats" routerLinkActive="active">Statistiques</a>
+      <a routerLink="/transactions" routerLinkActive="active">Transactions</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="role-badge">{{ role || 'ADMIN' }}</span>
+      <button (click)="logout()">Se déconnecter</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+

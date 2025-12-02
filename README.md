@@ -1,16 +1,52 @@
-# GreenFundAngular
+# GreenFund Angular - Backoffice ADMIN
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+Ce projet Angular est un **backoffice 100% ADMIN** pour gérer l'application GreenFund. Il se connecte au même backend Spring Boot que l'application Flutter.
 
-## Development server
+## Prérequis
 
-To start a local development server, run:
+1. **Backend Spring Boot** doit être lancé sur `http://localhost:8080`
+2. **Node.js** et **npm** installés
+
+## Installation
 
 ```bash
+npm install
+```
+
+## Démarrage du serveur de développement
+
+```bash
+npm start
+# ou
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Une fois le serveur lancé, ouvrez votre navigateur sur `http://localhost:4200/`.
+
+**Note importante** : Si vous voyez l'erreur "Cannot GET /", cela signifie que :
+- Vous n'êtes pas connecté → vous serez automatiquement redirigé vers `/login`
+- Le serveur Angular n'est pas correctement lancé → redémarrez avec `npm start`
+
+## Connexion
+
+1. Accédez à `http://localhost:4200/login`
+2. Connectez-vous avec un compte ayant le rôle **ADMIN** (géré par le backend Spring Boot)
+3. Si le compte n'est pas ADMIN, l'accès sera refusé
+
+## Fonctionnalités ADMIN
+
+- **Dashboard** : Statistiques globales (utilisateurs, projets, investissements)
+- **Projets en attente** : Valider ou rejeter les projets soumis
+- **Gestion des utilisateurs** : Activer/désactiver les comptes
+- **Transactions** : Historique de toutes les transactions
+
+## Structure du projet
+
+- `src/app/config.ts` : Configuration de l'URL du backend
+- `src/app/services/auth.service.ts` : Service d'authentification
+- `src/app/services/admin.service.ts` : Service pour les opérations ADMIN
+- `src/app/guards/admin.guard.ts` : Garde de route pour protéger les pages ADMIN
+- `src/app/pages/` : Composants des pages (login, dashboard, projets, utilisateurs, transactions)
 
 ## Code scaffolding
 

@@ -1,0 +1,37 @@
+<div class="page">
+  <h1>Projets en attente</h1>
+  <p class="subtitle">Validez ou rejetez les nouveaux projets proposés.</p>
+
+  <div *ngIf="loading()" class="state">Chargement des projets...</div>
+  <div *ngIf="error()" class="state error">{{ error() }}</div>
+
+  <div *ngIf="!loading() && !error()" class="list" >
+    <div *ngIf="projects().length === 0" class="empty">
+      Aucun projet en attente pour le moment.
+    </div>
+
+    <div *ngFor="let p of projects()" class="card">
+      <div class="header">
+        <div>
+          <h2>{{ p.title }}</h2>
+          <p class="meta">
+            {{ p.city }} • {{ p.energyType }} • Objectif :
+            {{ p.targetAmount | number : '1.0-0' }} DH
+          </p>
+        </div>
+        <span class="status">EN ATTENTE</span>
+      </div>
+
+      <p class="description">
+        {{ p.description }}
+      </p>
+
+      <div class="actions">
+        <button class="reject" (click)="validate(p.id, 'REJECTED')">Rejeter</button>
+        <button class="approve" (click)="validate(p.id, 'APPROVED')">Approuver</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
